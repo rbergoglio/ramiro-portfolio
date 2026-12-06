@@ -1,0 +1,61 @@
+---
+title: "Vibe coding a web app to make gold in World of Warcraft"
+description: "How I used Claude Code to build a web app that helps me make gold in World of Warcraft, and what I learned about vibe coding"
+date: "2026-07-07"
+tags: ["Python","AI"]
+img: "/images/pathselected.png"
+---
+
+
+
+In my work I don’t really vibe code. I use github copilot a lot but I wanted to see what was up specifically with Claude and I wanted to see how good vibe coding really is. In this article I will write how I made a small app for myself using Claude to help me make gold in my World of Warcraft server.
+
+## Gold in World of Warcraft
+
+World of Warcraft is a massively multiplayer online game. One of the game’s features is an auction house where you can buy and sell items. Having gold early-mid game is very convenient for buying good starting equipment or consumables like potions to boost your damage. Here’s a pic of my character called Greeki:
+
+<img src="/images/greekiwave.jpg" alt="dis me" style={{display: 'block', margin: '0 auto'}} />
+
+In  there are also professions. I am an enchanter and my main way of getting gold is enchanting equipment or selling enchantment scrolls. However not all enchants are profitable. So I made an excel sheet where I put the prices of the materials and with formulas I calculated the profit for each possible enchantment:
+
+<img src="/images/excelsheet.png" alt="uh oh" style={{display: 'block', margin: '0 auto'}} />
+
+
+The problem with this sheet is I had to constantly update the prices of the materials. I also wished I could save what I sold and what items I sell the most. So I thought about converting this sheet into a web app, and use Claude to make it for me.
+
+## What is Claude, what is Claude code and what is vibe coding?
+
+Claude is an AI model, like GPT. Claude Code is a tool that let claude read files, edit code and run commands in your terminal. Once you give claude a task it does 3 things: understand your request, generate a plan to resolve it, and take an action like writing code. LLMs can only read and write text but they don’t do anything else. To do things, claude actually uses “tools”. A tool can be something like reading a file, editing a file, doing a web search, etc.
+
+I went ahead and bought my $20 subscription and learned a little about it, specifically about Claude code which is an agent coding tool. It’s pretty simple to use. In a terminal you can type whatever you want and Claude will do it for you. But before going straight into Claude code I did some small research on how to use it properly. Claude has many many features like skills, MCP, tools but for now I kept it simple.
+
+Vibe coding is a term that refers to asking LLMs like Claude to make code for you without checking how or what they are doing. Vibe coding is usually frowned upon but I am confused how come ome people say they run four Claude terminals at once, and some companies say they ship 10x more code. Isn't that vibe coding too?
+
+So what I did was something like a careful version of vibe coding. I watched some videos about Claude and what I did is a small design document of how I wanted my app to function. I also detailed exactly which stack to use, how the UI should look, what my goal was. I feel confident using python (flask, sqlalchemy, sqlite) and react so I went ahead and asked Claude to use those.
+
+Once I had it ready I opened Claude and started using the plan mode. The plan mode is great, before Claude does anything it creates a plan using my design document. I also asked Claude to ask me as many questions as needed to leave no ambiguous requirements.
+
+After around one hour Claude finished my application. This is how it works: I manually scan the auction house prices using a WoW Addon and import the prices into my SQLite database using a script that Claude wrote for me. Once the scan was complete I had the prices of all the materials during that day. Claude also did a script to find the recipes of all enchantments and saved it in the database. So my UI showed me which recipes were the most convenient to craft:
+
+<img src="/images/craftingcalc.png" alt="my webapp" style={{display: 'block', margin: '0 auto'}} />
+
+Another feature I use a lot is one that when I click an item, I can see a historic price of the item based on my scans. Here I can manually confirm if any specific item is worth buying or not after a scan.
+
+<img src="/images/polvo.png" alt="" style={{display: 'block', margin: '0 auto'}} />
+
+There were a few details that I had to refine so I iterated with Claude until I got them right. For example, the scraping of many recipes was wrong and I had to manually update the recipes. When importing data, there was a bug on how the price data was imported from my addon to the database. So with a few more prompts I fixed the issues. At one point I ran out of tokens for the day and had to resume later.
+
+For 49 days I kept importing data into my database. During those days I added more features to my webapp: seeing the historic price of each item and material, a dashboard that analyzed the best days to buy and sell items, a table that showed me the best items to flip, a dashboard of only materials prices so I can buy them when they are cheap, a button to log when I sold an item and a page to see the items that made me the most profit.
+
+
+## Conclusion
+
+I used my web app a lot while playing World of Warcraft but the feature that I used the most was a simple one which allowed me to see, after scanning the auction house, which materials were cheap. I also used a lot of the historical data of items to see if what I was buying was a good deal or not. Here's a picture of the results: I made around 16,000 gold, which was enough to buy any expensive items and consumables I needed for raids.
+
+<img src="/images/saleslogs.png" alt="" style={{display: 'block', margin: '0 auto'}} />
+
+
+I think I learned a little what vibe coding is and isn't. I did have a plan, I told Claude code the technical stack and I reviewed the structure of the project before the implementation.
+
+However I barely scratched what Claude can do, I still need to experiment with skills, MCP and I am eager to try spec driven development to make the best of Claude, but I'll write more about that on my next posts!
+
