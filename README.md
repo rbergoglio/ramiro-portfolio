@@ -1,7 +1,7 @@
 # Ramiro Bergoglio – Portfolio Website
 
-This is my personal portfolio website built with **Next.js**, deployed on **Vercel**, and styled with **Tailwind CSS** and **shadcn/ui**.  
-The site showcases my work as a **Fullstack Developer** and includes pages for my projects, blog, and a contact form.
+This is my personal portfolio website built with **Next.js**, deployed on **Vercel**, and styled with **Tailwind CSS**.  
+It is a dark-only, blog-focused site by a **Fullstack Developer**, with Blog and About pages (an Experiments page exists but is hidden from the nav for now).
 
 ---
 
@@ -10,9 +10,7 @@ The site showcases my work as a **Fullstack Developer** and includes pages for m
 - **[Next.js 16](https://nextjs.org/)** – React framework with App Router  
 - **TypeScript** – type safety  
 - **[Tailwind CSS](https://tailwindcss.com/)** – utility-first CSS  
-- **[shadcn/ui](https://ui.shadcn.com/)** – accessible component library  
 - **Lucide Icons** – modern SVG icon set  
-- **Resend** – transactional email service (for the contact form)  
 - **Vercel** – hosting & deployment  
 - **Cloudflare Domains** – custom domain + DNS  
 
@@ -36,7 +34,7 @@ Visit http://localhost:3000.
 ### 3. Type-check & Lint
 
 ```bash
-npm run typecheck   # Run TypeScript checks
+npx tsc --noEmit    # Run TypeScript checks
 npm run lint        # Run ESLint
 ```
 
@@ -47,19 +45,6 @@ npm run build
 npm run start
 ```
 
-## Contact Form
-
-The contact form uses Resend to deliver messages.
-
-1. Create a domain and verify it with Resend
-2. Add your Resend API key in Vercel Environment Variables:
-
-```ini
-RESEND_API_KEY=your_api_key_here
-CONCTACT_FROM = email@ramidomain.com
-CONTACT_TO = mypersonalemail@domain.com
-```
-3. The backend route is defined at app/api/contact/route.ts.
 
 ## Deployment
 
@@ -73,49 +58,51 @@ Steps:
 
 ## Domain
 
-I bought a domain from cloudfare and configured the DNS records to point to the Vercel suggested config.
+I bought a domain from Cloudflare and configured the DNS records to point to the Vercel suggested config.
 
-## Blog con MDX
+## Blog with MDX
 
 ### Stack
-- **MDX**: Permite escribir Markdown con componentes React embebidos
-- **gray-matter**: Lee y parsea el frontmatter (metadata entre `---`) de archivos MDX
-- **next-mdx-remote**: Renderiza el contenido MDX como componentes React
+- **MDX**: write Markdown with embedded React components
+- **gray-matter**: reads and parses the frontmatter (metadata between `---`) of MDX files
+- **next-mdx-remote**: renders the MDX content as React components
 
-### Cómo funciona
-1. Los posts se guardan en `/content/posts/` como archivos `.mdx`
-2. Cada post tiene metadata (frontmatter) al inicio:
+### How it works
+1. Posts are stored in `/content/posts/` as `.mdx` files
+2. Each post starts with metadata (frontmatter):
 ```mdx
    ---
-   title: "Mi Post"
+   title: "My Post"
+   description: "Short description"
    date: "2025-12-29"
    tags: ["react"]
+   img: "/images/my-post.jpg"
    ---
 ```
-3. `/lib/posts.ts` usa `gray-matter` para leer archivos y extraer metadata
-4. `/app/blog/[slug]/page.tsx` usa `next-mdx-remote` para renderizar el contenido
-5. Un solo template dinámico maneja todos los posts automáticamente
+3. `/lib/posts.ts` uses `gray-matter` to read the files and extract the metadata
+4. `/app/blog/[slug]/page.tsx` uses `next-mdx-remote` to render the content
+5. A single dynamic template handles all posts automatically
 
-### Ventaja
-Escribir posts = crear archivos `.mdx` simples. No código, solo contenido.
+### Advantage
+Writing a post means creating a simple `.mdx` file. No code, just content.
 
-### Agregar un Nuevo Post
+### Adding a New Post
 
-1. Crear archivo en `/content/posts/mi-nuevo-post.mdx`
-2. Agregar frontmatter:
+1. Create a file at `/content/posts/my-new-post.mdx`
+2. Add the frontmatter:
 ```mdx
    ---
-   title: "Título del Post"
-   description: "Descripción corta"
+   title: "Post Title"
+   description: "Short description"
    date: "2024-12-29"
    tags: ["tag1", "tag2"]
-   img: "/images/mi-post.jpg"
+   img: "/images/my-post.jpg"
    ---
 ```
-3. Escribir contenido en Markdown
-4. Opcional: usar componentes React con `<MiComponente />`
+3. Write the content in Markdown
+4. Optional: use React components with `<MyComponent />`
 
-El post aparecerá automáticamente en `/blog` sin tocar código.
+The post appears automatically on the home page (`/`) without touching any code. Its `img` is used as the thumbnail in the list and as the link-preview image when the post is shared.
 
 ## TODO
 

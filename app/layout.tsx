@@ -2,29 +2,24 @@ import "./globals.css";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { AppHeader } from "@/components/AppHeader";
-import { AppFooter } from "@/components/AppFooter";
-import { ThemeProvider } from "@/components/ThemeProvider";
-import { ScrollProgress } from "@/components/ScrollProgress";
 
 const inter = Inter({ subsets: ["latin"] });
 
+const description =
+  "Ramiro Bergoglio — software engineer writing about code, math and experiments.";
+
 export const metadata: Metadata = {
   title: {
-    default: "Ramiro Bergoglio — Full‑stack Developer",
+    default: "Ramiro Bergoglio",
     template: "%s · Ramiro Bergoglio",
   },
-  description:
-    "Full‑stack developer focused on automation, secure infra, and clean UI.",
-  metadataBase: new URL("https://example.com"),
+  description,
+  metadataBase: new URL("https://www.ramirobergoglio.dev"),
   openGraph: {
-    title: "Ramiro Bergoglio — Full‑stack Developer",
-    description:
-      "Full‑stack developer focused on automation, secure infra, and clean UI.",
+    title: "Ramiro Bergoglio",
+    description,
     type: "website",
-    url: "https://example.com",
-    images: ["/og-image.png"],
   },
-  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
@@ -33,16 +28,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.className} min-h-dvh bg-white text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100`}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <div className="flex min-h-dvh flex-col">
-            <AppHeader />
-            <ScrollProgress />
-            <main className="flex-1">{children}</main>
-            <AppFooter />
-          </div>
-        </ThemeProvider>
+    <html lang="en">
+      <body className={`${inter.className} min-h-dvh antialiased`}>
+        <div className="mx-auto grid min-h-dvh w-full max-w-6xl grid-rows-[auto_1fr] px-5 md:grid-cols-[200px_1fr] md:grid-rows-1 md:gap-x-12 md:px-10 lg:grid-cols-[240px_1fr]">
+          <AppHeader />
+          <main className="min-w-0 pb-20 md:pt-20">{children}</main>
+        </div>
       </body>
     </html>
   );

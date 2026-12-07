@@ -8,18 +8,18 @@ img: "/images/pathselected.png"
 
 # The squared sum problem
 
-I bought a book called "Things to Make and Do in the Fourth Dimension" and on one of the first chapters
+I bought a book called "Things to Make and Do in the Fourth Dimension" and in one of the first chapters
 one of the things Matt Parker talked about was the squared sum problem. It's a math problem that goes like this:
 
 Arrange the numbers 1 to 16 so that the sum of any two adjacent numbers is a perfect square.
 
-So for example: 
+So for example:
 ```
-3 1 8 
+3 1 8
 ```
 Is a valid sequence because 3+1=4 and 1+8=9, both perfect squares.
 
-It's something that can be solved with pen and paper, but I am a programmer, so I decided to solve it with Python. In this blog post I'll talk about how I resolved it.
+It's something that can be solved with pen and paper, but I am a programmer, so I decided to solve it with Python. In this blog post I'll talk about how I solved it.
 
 ## First steps
 
@@ -51,7 +51,7 @@ def backtrack(solution):
         return solution
     for option in options:
         if is_valid(option, solution):
-            solution.add(option)
+            solution.append(option)
             result = backtrack(solution)
             if result is not None:
                 return result
@@ -60,9 +60,9 @@ def backtrack(solution):
 ```
 
 What that says is:
-1. If the current solution is valid, return it.
-2. If not, let's try all the options. For each option I'll check if there's a valid solution.
-3. If I find one solution, for example two adjacents numbers that sum a perfect square, then I keep trying with that solution and remove the numbers.
+1. If the current solution is complete, return it.
+2. If not, let's try all the options.
+3. If I find one solution, for example two adjacents numbers that sum to a perfect square, then I keep trying with that solution and remove the numbers.
 4. If I don't find a valid solution then I'll stop there and backtrack to a valid solution to continue with the rest of possible solutions.
 
 
@@ -82,7 +82,7 @@ def is_squared_list(list_of_numbers: list[int]) -> bool:
     return True
 
 
-def findSquaredList(squaredList: list[int], sixteenNumbers: list[int]) -> list[int] | None:
+def find_squared_list(squaredList: list[int], sixteenNumbers: list[int]) -> list[int] | None:
     if len(sixteenNumbers) == 0:
         return squaredList if is_squared_list(squaredList) else None
     else:
@@ -90,17 +90,17 @@ def findSquaredList(squaredList: list[int], sixteenNumbers: list[int]) -> list[i
             newlist= squaredList + [item]
             if(is_squared_list(newlist)):
                 newSixteenNumbers = sixteenNumbers[:index] + sixteenNumbers[index+1:]
-                result = findSquaredList(newlist, newSixteenNumbers)
+                result = find_squared_list(newlist, newSixteenNumbers)
                 if result is not None:
                     return result
         return None
 
 sixteenNumbers = [i for i in range(1,17)]
-print(findSquaredList([],sixteenNumbers))
+print(find_squared_list([],sixteenNumbers))
 
 ```
 
-And Ta daaaa I got the only possible solution (except it's reverse):
+And Ta daaaa I got the only possible solution (except for it's reverse):
 
 ```
 [8, 1, 15, 10, 6, 3, 13, 12, 4, 5, 11, 14, 2, 7, 9, 16]
@@ -117,13 +117,13 @@ Let's do a little experiment. I'll add a decorator to my function to measure the
 * 16 numbers: 0.02 seconds
 * 25 numbers: 0.10 seconds
 * 30 numbers: 1.2 seconds
-* 35 numbers: 2,4 seconds
+* 35 numbers: 2.4 seconds
 * 40 numbers: 31 seconds
 
 This happens because the algorithm time complexity of my solution is of O(n!) (n! in the worst case)
 Since my algorithm tries all cases it's trying:
 - n choices
-- n-1 choices
+- n * (n-1) choices
 - ...
 - n! choices in total
 
@@ -148,13 +148,13 @@ The solution is to create a graph where each neighbour node is a possible adjace
 the path in the graph that visits every single node exactly once. To solve this I'll need an implementation of a graph in python and a function
 to find the Hamiltonian path of that graph. I would also like to see the graph visually, maybe using a library.
 
-Also, the author mentions using a hamiltonian path to solve the problem in the book, but I hadn't read that when I started this post :D
+Also, the author mentions using a Hamiltonian path to solve the problem in the book, but I hadn't read that when I started this post :D
 
 <img src="/images/pathselected.png" alt="squared sum problem numberphile" style={{display: 'block', margin: '0 auto'}} />
 
-Building the graph is easy, but how do we find the Hamiltonian path in a way more performant than my backtracking solution?
+Here's a picture of the graph for 16 nodes. Building the graph is easy, but how do we find the Hamiltonian path in a way more performant than my backtracking solution?
 
-From what I found googling, recursion is the only way but using Depth-First Search (DFS) algorithm is much better than my permutation solution.
+Both solutions are really the same idea (depth-first search with backtracking). The second one is faster because the graph makes every step cheaper, and because trying the numbers with the fewest neighbours first finds a full path much sooner.
 Let's try it and see if we can find the solution for 100 numbers.
 
 ## DFS Hamiltonian path
@@ -168,8 +168,7 @@ import math
 
 total_numbers = 100
 
-squared_number_list = [number for number in range(2,total_numbers + total_numbers - 1) if math.sqrt(number) % 1 == 0]
-print (squared_number_list)
+squared_number_list = [number for number in range(2, 2 * total_numbers) if math.sqrt(number) % 1 == 0]
 
 
 def find_all_possible_neighbours(number: int) -> list[tuple]:
@@ -220,8 +219,8 @@ Some notes about this implementation:
 * We store the visited nodes to not go through them again.
 * I used networkx for the graph but I could have used an adjacency list to implement the graph.
 
-This solution is way faster than my first solution, and the key difference is using the heuristic (kinda like a shortcut) which choses the nodes with fewest
-neighbours firsts. So much faster that I can easily find the solution for 100 and 500 numbers, even if both solutions are using recursion.
+This solution is way faster than my first solution, and the key difference is using the heuristic (kinda like a shortcut) which chooses the nodes with fewest
+neighbours first. So much faster that I can easily find the solution for 100 and 500 numbers, even if both solutions are using recursion.
 
 And finally, here's the solution for 100 numbers:
 
@@ -238,5 +237,5 @@ And here's the solution for 500 numbers
 ## Conclusion
 
 I had fun solving this challenge. I was able to solve it with a simple solution and then learned about
- graph theory: what Hamiltonan paths are, what is DFS, what a heuristic is, revised a little the concepts of computational complexity
+ graph theory: what Hamiltonian paths are, what is DFS, what a heuristic is, revised a little the concepts of computational complexity
  and recursion.
